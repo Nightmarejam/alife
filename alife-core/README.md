@@ -40,6 +40,11 @@ cargo run --release            # prints values + asserts they match Python
 python3 -c "import random; random.seed(42); print([random.random() for _ in range(6)])"
 ```
 
+## Run the golden-hash test
+`cargo test --release` (from `alife-core/`) builds the binary and runs `tests/golden.rs`.
+It asserts `run 42 100` → state_hash `a2bb005395f79766` and `pop` → population_hash `2f59d3550af7cf2f`.
+A failure means the sim drifted: re-validate against Python before touching either constant. CI runs it on every push/PR.
+
 ## Why RNG first
 The whole point of the port is fossils that hash-match across languages and machines.
 The RNG is the one component where a single wrong draw cascades into total divergence, so
