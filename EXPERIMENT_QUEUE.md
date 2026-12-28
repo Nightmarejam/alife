@@ -66,7 +66,9 @@ dir_locus) defaults to base-identical — verify these two hashes after any core
   hypothesis it raised: *predictability/niche-structure* is the governing variable for diversify-vs-
   converge (untested).
 
-**The ONE clean unbuilt experiment (best resume target):** *interface → diversity.* Add wet/dry
+**~~The ONE clean unbuilt experiment (best resume target)~~ — ✅ CLOSED by C4 (`niche-maintains-diversity`
+confirmed); no longer a resume target (corrected 2026-12-28). Original design note, kept for the record:**
+*interface → diversity.* Add wet/dry
 **zones** (a persistent spatial boundary that sweeps with the tide) to the Step-4 flip, and test
 whether a persistent interface *rescues the diversity the uniform flip destroyed* — closing Step 4's
 negative. Design + honest scope in `research-notes/bio-acoustics/interface-molecules-and-the-cycle-as-
@@ -75,13 +77,16 @@ organizer.md` (the deeper amphiphile/self-assembly part is banked as beyond-tool
 **Everything speculative → `research-notes/`** (the holding pen), tier-tagged. Do not let it leak into
 confirmed reasoning.
 
-**To continue:** Batch B1–B4 ✅ COMPLETE (metronome→structure-dependence, targeted-floor, entrainment,
-founding-diversity). Both Constella word-sync PRs (#62, #63) merged. **Next: BATCH C1–C4** (see below) —
-start with **C1 `adaptation-speed-limit`** (cheapest; a pure `RISE` sweep on the built b2 adversary).
+**To continue (corrected 2026-12-28):** every teed-up batch is finished. Batch B1–B4 ✅ COMPLETE
+(metronome→structure-dependence, targeted-floor, entrainment, founding-diversity) and Batch C1–C4 ✅ COMPLETE
+(adaptation-speed-limit, reintegration-over-exclusion, transmission-trades-diversity,
+niche-maintains-diversity). Both Constella word-sync PRs (#62, #63) merged. **Nothing is queued.** What comes
+after this is Jonathan's choice from the 🏦 BANKED list below and `ROADMAP.md`'s "Banked bigger projects" —
+no experiment is selected here.
 
 ---
 
-## ★ NEXT (teed up): confirm `metronome-vs-reprieve`
+## ✅ DONE (run as B1 — REFUTED as general; heading corrected 2026-12-28): confirm `metronome-vs-reprieve`
 *From the crux run (`SYNTHESIS.md`): a predictable *relentless* stressor was deadlier than a random one
 of equal mean intensity, and the sign flipped with intensity. Candidate word — needs its own clean
 confirmation, on a design that removes the crux run's caveats.*
@@ -107,7 +112,7 @@ confirmation, on a design that removes the crux run's caveats.*
 
 ---
 
-## 🎯 NEXT BATCH (toward the 20-confirmed-words goal) — set up 2026-07-08
+## 🎯 BATCH B1–B4 — ✅ COMPLETE (toward the 20-confirmed-words goal) — set up 2026-07-08 (heading corrected 2026-12-28)
 *A coherent set aimed at earning confirmed words that map to Constella mechanics (so each success
 flows straight into the evidence bridge). Run in this order — cost rises, and B2/B4 share the
 threshold-floor build. Each lists: hypothesis · candidate word · Constella mechanic it feeds · receipt.*
@@ -116,23 +121,25 @@ threshold-floor build. Each lists: hypothesis · candidate word · Constella mec
 timing-variance monotonically *hurt* survival (periodic 11 > inter 6 > random 5) — no harsh-side
 crossover. The effect is **structure-dependent** (needs a differentially-exposed reservoir); refuted for
 uniform stress. Yielded the asserted principle *unpredictability's value is structure-dependent* +
-clean sub-finding *regularity-buffers-uniform-stress*. See `SYNTHESIS.md` B1. **→ next is B2.**
+clean sub-finding *regularity-buffers-uniform-stress*. See `SYNTHESIS.md` B1. **→ B2 followed (✅ done; corrected 2026-12-28).**
 
 **B2 — Targeted-floor direct test.** ✅ **DONE (CONFIRMED, Rust 10-seed).** Built the adaptive adversary +
 diversity-maintenance floor; `targeted` uniquely holds the stable-adaptive regime (adapt LOW, survives
 8/10) where `uncond` maxes adapt 1.50 (10/10, life-support/stasis) and `none` is a gamble (extinct 3/10).
 Reproduces Python Exp 9 in bit-exact Rust → **word `targeted-floor` confirmed**; feeds UCF. First
-word-schema entry. See CONSTELLA_TO_EXPERIMENTS.md. **→ next is B4 (reuses this floor code).**
+word-schema entry. See CONSTELLA_TO_EXPERIMENTS.md. **→ B4 followed, reusing this floor code (✅ done;
+corrected 2026-12-28).**
 
-**B3 — `entrainment` / rhythm-lock.** 🔧 **IN PROGRESS (mechanic built, needs redesign — no clean result
-yet).** Built the `b3` mode: endogenous clock (period = `genome[3]`), periodic strike, `CALIB` flag for
+**B3 — `entrainment` / rhythm-lock.** ✅ **DONE (CONFIRMED — result at the end of this entry; status
+corrected 2026-12-28).** *First attempt, kept for the record (mechanic built, needed redesign — no clean
+result at that stage):* Built the `b3` mode: endogenous clock (period = `genome[3]`), periodic strike, `CALIB` flag for
 the nature(endogenous) vs nurture(calibrated) arms. **Honest diagnosis — a real design tension, not a
 tuning miss:** a strike weak enough to survive is *tankable* (energy recovers ~5·P between strikes → prep
 never selects); a strike lethal enough to select *kills newborns* (born at random phase → die at first
 strike before they can entrain) → collapse. No damage level cleanly selects entrainment with a
 damage-avoidance design. It *did* show the framing's core: **pure NATURE (endogenous clock) can't hold
 entrainment** — phase drifts across generations (nurture/calibration is needed to re-align). **Redesign
-for next session:** (a) make the periodic event a **RESOURCE pulse to harvest** — prepared agents gain,
+(since carried out — see DONE below; corrected 2026-12-28):** (a) make the periodic event a **RESOURCE pulse to harvest** — prepared agents gain,
 missing it lowers fitness *gradually* (no lethality, no newborn massacre → clean gradient selection);
 and/or (b) **inherit phase** (`child.clock = parent.clock`) so entrained lineages stay aligned. · word:
 `entrainment` (candidate, unearned) · feeds: **Civic Tome**.
@@ -146,14 +153,16 @@ and/or (b) **inherit phase** (`child.clock = parent.clock`) so entrained lineage
 survives 8/10 (adapt low) vs mono+targeted 5/10 (adapt high — predator specializes despite the floor).
 Founding diversity is load-bearing; the floor maintains a reserve but can't reliably create one late
 (boundary: occasionally bootstraps). **Word `founding-diversity` confirmed**; feeds "Diversity Before
-Crisis". See CONSTELLA_TO_EXPERIMENTS.md. **→ next is B3 (entrainment, standalone build).**
+Crisis". See CONSTELLA_TO_EXPERIMENTS.md. **→ B3 followed (entrainment, standalone build — ✅ done;
+corrected 2026-12-28).**
 
 *Banked out of this batch (return later): interface→diversity (needs neutral-tag redesign),
-cultural-transmission re-test, Penumbra dissolution mechanic.*
+cultural-transmission re-test, Penumbra dissolution mechanic.* *(2026-12-28: interface→diversity and the
+cultural-transmission re-test were since run as C4 and C3 — both ✅ done.)*
 
 ---
 
-## 🎯 NEXT BATCH C1–C4 (toward 20) — set up 2026-07-09
+## 🎯 BATCH C1–C4 — ✅ COMPLETE (toward 20) — set up 2026-07-09 (heading corrected 2026-12-28)
 *Strategy: **reuse the B2 adaptive adversary** (built) to cheaply mine two un-covered Constella
 mechanisms — Astris and Penumbra — then take on two fresh builds. Each: hypothesis · candidate word ·
 Constella mechanic · receipt · cost. Order = cheapest/most-likely-to-confirm first.*
@@ -163,25 +172,26 @@ ratio grid).** Survival falls with adversary `RISE` (10/14→6/14 above ≈0.015
 the ~50%-survival threshold `RISE` **scales with `MUT`** (0.5→0.01, 1.0→0.02, 2.0→0.05) → collapse is the
 adversary/agent speed **ratio**, not the absolute rate. Added a tunable `MUT` (mut_scale; base hash
 preserved). **Word `adaptation-speed-limit` confirmed** → feeds `tokens_astris_auctor.md`. See
-CONSTELLA_TO_EXPERIMENTS.md. **→ next is C2 (strategic-dissolution).**
+CONSTELLA_TO_EXPERIMENTS.md. **→ C2 followed (✅ done; corrected 2026-12-28).**
 
 **C2 — Penumbra restorative justice.** ✅ **DONE (CONFIRMED, Rust 10-seed).** *Realigned* from
 `strategic-dissolution` (which didn't match the doc) to the real `Penumbra_Accord.md` mechanism after an
 AUDIT survey. First agent-vs-agent experiment (`pen` mode, activated dormant `toxin`): none 1/10 (harm
 fatal if ignored) < punitive 7/10 (pop 350, div 12.4) < **restorative 10/10 (pop 836, div 32.7)**. **Word
-`reintegration-over-exclusion` confirmed** → feeds `Penumbra_Accord.md`. **→ next is C3 (cultural-
-transmission).** *(Original strategic-dissolution/Exp 7 re-banked as a crisis-response finding, not
+`reintegration-over-exclusion` confirmed** → feeds `Penumbra_Accord.md`. **→ C3 (cultural-transmission) followed
+(✅ done; corrected 2026-12-28).** *(Original strategic-dissolution/Exp 7 re-banked as a crisis-response finding, not
 Penumbra.)*
 
 **C3 — cultural transmission.** ✅ **DONE (CONFIRMED nuanced, Rust 10-seed).** Added `TRANSMIT` to b2
 (horizontal copying of the best defense). **Double-edged & rate-dependent** — survival hump-with-cliff
 (0.005→10/10 coordinated dodge; 0.05→0/10), diversity monotonically traded away (7.1→0). **Word
 `transmission-trades-diversity` confirmed**; *resolves Exp 8's 2/4* (rate-dependent). Grounded on Civic
-Tome Precedents → "precedent must be bounded." See CONSTELLA_TO_EXPERIMENTS.md. **→ next is C4
-(interface→diversity, the amphiphile kernel — hardest).**
+Tome Precedents → "precedent must be bounded." See CONSTELLA_TO_EXPERIMENTS.md. **→ C4
+(interface→diversity, the amphiphile kernel — hardest) followed (✅ done; corrected 2026-12-28).**
 
-**C4 — `interface → diversity` (the amphiphile kernel).** 🔧 **IN PROGRESS (first design banked — honest
-negative + diagnosis).** Built `iface` mode: two spatial zones (left favors shield, right favors flee),
+**C4 — `interface → diversity` (the amphiphile kernel).** ✅ **DONE (CONFIRMED — result at the end of this
+entry; status corrected 2026-12-28).** *First design, kept for the record (banked — honest negative +
+diagnosis):* Built `iface` mode: two spatial zones (left favors shield, right favors flee),
 mismatch pays `PEN` drain/tick; `ZONES=split` vs `uniform`. **Result: split does NOT maintain diversity** —
 one defense floods *both* zones (seed-dependent winner: shield on 42/1, flee on 7/123/999), and it holds
 even at near-lethal `PEN=100`. **Diagnosis (Gause's competitive-exclusion principle):** a *penalty-defined*
@@ -208,16 +218,21 @@ Penumbra gamer-lifecycle (transitional-scaffolding).*
 2. **Evolution-as-entrainment (from the consolidated seeds — chronobiology-anchored).** Does a
    *periodic* environment select for traits that phase-lock with its rhythm (lower energy cost,
    higher fitness)? exp3's wave-anticipation is a special case; generalize it (light/dark, seasonal,
-   tidal rhythms). Candidate word: **`entrainment`** / `rhythm-lock`. Natural next after exp3.
+   tidal rhythms). Candidate word: **`entrainment`** / `rhythm-lock`. ✅ **DONE as B3 —
+   `entrainment` confirmed** (status corrected 2026-12-28; this was the follow-on to exp3).
 
 3. **The Constella civic cluster (the original goal — some already confirmed).**
    - ✅ **Civic floor** (confirmed word #1): floor→resilience, dignity-vs-diversity split,
      targeted-floor-fires-reserve, accountability-must-throttle-growth-not-survival.
    - **Diversity-reserve v7** — open frontier: does *founding diversity* (stop seeding a
-     monoculture) let the targeted floor reach the stable-adaptive regime?
+     monoculture) let the targeted floor reach the stable-adaptive regime? *(2026-12-28: not queued —
+     see the Deferred note under Batch C1–C4: largely covered by B4/`founding-diversity`.)*
    - **Penumbra** — does a conflict-resolution mechanic beat pure suppression? (design-only → test)
+     ✅ **tested as C2** (status corrected 2026-12-28).
    - **Cultural transmission** (exp8, failed 2/4 in Python) — re-test in Rust, honestly.
+     ✅ **re-tested as C3** (status corrected 2026-12-28).
    - **Astris/Auctor** — contribution↔accountability (funded floor / reproduction-throttle variants).
+     *(2026-12-28: C1 ✅ done feeds Astris; the funded-floor variants sit in the Deferred note — not queued.)*
 
 4. **Scale-invariant transfer (the method itself)** — testable *within* sandbox scales for specific
    mechanisms; candidate *methodological* word. Lower priority; do after 1–3 give it targets.
@@ -235,5 +250,8 @@ Recorded in `research-notes/`; here so we don't confuse them with sandbox work.
   work is its materialist counterpart, not a test of it).
 
 ## Immediate focus
-**Finish exp3 Stage 5.** The whole port was building to it; every piece is validated bit-exact.
-It's the shortest path to your second confirmed word.
+**(corrected 2026-12-28)** Nothing is queued. exp3 is ✅ done (see RUN IN ALIFE item 1) and every teed-up
+batch (B1–B4, C1–C4) is finished. What comes after this is Jonathan's choice from the 🏦 BANKED list above
+and `ROADMAP.md`'s "Banked bigger projects"; no experiment is selected here.
+~~**Finish exp3 Stage 5.** The whole port was building to it; every piece is validated bit-exact.
+It's the shortest path to your second confirmed word.~~

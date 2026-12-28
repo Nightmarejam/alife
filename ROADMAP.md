@@ -16,6 +16,8 @@ companion on it. The sandbox earns the words; the constitution holds them; the m
 
 ## Where you are right now (2026-07-10)
 
+**2026-12-28:** every teed-up sandbox batch (B1–B4, C1–C4) is finished and nothing is queued — what comes after this is Jonathan's choice from `EXPERIMENT_QUEUE.md`'s 🏦 BANKED list and "Banked bigger projects" below; no experiment is selected.
+
 | phase | status | how far |
 |---|---|---|
 | 1. **Science** — earn confirmed words | 🟢 in progress | **~15 / 20** headline words. C-batch (C1–C4) done. Sandbox is mature. |
