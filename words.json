@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "generated_by": "scripts/export_words.py",
+  "note": "Generated file. Do not edit; run `python scripts/export_words.py`.",
+  "sources": [
+    "WORD_SCHEMA.md",
+    "CONSTELLA_TO_EXPERIMENTS.md"
+  ],
+  "determinism_anchor": {
+    "kind": "test",
+    "test": "alife-core/tests/golden.rs",
+    "command": "cargo test --release",
+    "cwd": "alife-core"
+  },
+  "counts": {
+    "words": 22,
+    "with_check": 7,
+    "without_check": 15
+  },
+  "words": [
+    {
+      "word": "carrying-capacity",
+      "label": "carrying-capacity",
+      "tier": "confirmed",
+      "tier_raw": "confirmed",
+      "one_line": "validated exp0 primitives",
+      "feeds": "(base ecology)",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 37
+      },
+      "boundary": null,
+      "entry": null,
+      "claim": null,
+      "check": null
+    },
+    {
+      "word": "predation",
+      "label": "predation",
+      "tier": "confirmed",
+      "tier_raw": "confirmed",
+      "one_line": "validated exp0 primitives",
+      "feeds": "(base ecology)",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 37
+      },
+      "boundary": null,
+      "entry": null,
+      "claim": null,
+      "check": null
+    },
+    {
+      "word": "thermal-death",
+      "label": "thermal-death",
+      "tier": "confirmed",
+      "tier_raw": "confirmed",
+      "one_line": "validated exp0 primitives",
+      "feeds": "(base ecology)",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 37
+      },
+      "boundary": null,
+      "entry": null,
+      "claim": null,
+      "check": null
+    },
+    {
+      "word": "selection",
+      "label": "selection",
+      "tier": "confirmed",
+      "tier_raw": "confirmed",
+      "one_line": "validated exp0 primitives",
+      "feeds": "(base ecology)",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 37
+      },
+      "boundary": null,
+      "entry": null,
+      "claim": null,
+      "check": null
+    },
+    {
+      "word": "civic-floor",
+      "label": "civic-floor → resilience",
+      "tier": "confirmed",
+      "tier_raw": "confirmed",
+      "one_line": "a floor raises whole-system resilience under shifting pressure",
+      "feeds": "ucf.md",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 38
+      },
+      "boundary": {
+        "tier": "confirmed-boundary",
+        "tier_raw": "confirmed-boundary",
+        "one_line": "context-dependent: marginal/harmful under cyclical drain (overshoot)",
+        "definition": {
+          "file": "WORD_SCHEMA.md",
+          "line": 39
+        }
+      },
+      "entry": null,
+      "claim": null,
+      "check": null
+    },
+    {
+      "word": "anticipation",
+      "label": "anticipation",
+      "tier": "confirmed",
+      "tier_raw": "confirmed (bounded)",
+      "one_line": "foresight emerges under global/predictable pressure (5/5); fails local (supersedes 89.2%)",
+      "feeds": "Civic Tome",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 40
+      },
+      "boundary": null,
+      "entry": null,
+      "claim": null,
+      "check": null
+    },
+    {
+      "word": "metabolic-thrift",
+      "label": "metabolic-thrift",
+      "tier": "confirmed",
+      "tier_raw": "confirmed",
+      "one_line": "cyclical stress selects cheap regulation; active torpor is purged",
+      "feeds": "(seasons)",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 41
+      },
+      "boundary": null,
+      "entry": null,
+      "claim": null,
+      "check": null
+    },
+    {
+      "word": "targeted-floor",
+      "label": "targeted-floor → stable-adaptive",
+      "tier": "confirmed",
+      "tier_raw": "confirmed",
+      "one_line": "a minority-only floor keeps an adaptive adversary from specializing (reproduces Exp 9)",
+      "feeds": "ucf.md",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 42
+      },
+      "boundary": null,
+      "entry": {
+        "file": "CONSTELLA_TO_EXPERIMENTS.md",
+        "line": 50
+      },
+      "claim": "a floor that preserves only MINORITY strategies keeps an adaptive adversary from ever specializing (adapt stays low) → the system stays both ALIVE and ADAPTIVE.",
+      "check": {
+        "kind": "command",
+        "command": "alife-core b2 <seed> 20000",
+        "subcommand": "b2",
+        "receipt": "`alife-core b2 <seed> 20000` with `FLOOR=targeted`; adapt table in the B2 log.",
+        "source": {
+          "file": "CONSTELLA_TO_EXPERIMENTS.md",
+          "line": 58
+        }
+      }
+    },
+    {
+      "word": "unconditional-floor",
+      "label": "unconditional-floor → stasis",
+      "tier": "confirmed-negative",
+      "tier_raw": "confirmed-negatives",
+      "one_line": "uncond = life-support/stasis (adapt maxes 10/10); none = extinct 3/10",
+      "feeds": "ucf.md",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 43
+      },
+      "boundary": null,
+      "entry": null,
+      "claim": null,
+      "check": null
+    },
+    {
+      "word": "no-floor",
+      "label": "no-floor → gamble",
+      "tier": "confirmed-negative",
+      "tier_raw": "confirmed-negatives",
+      "one_line": "uncond = life-support/stasis (adapt maxes 10/10); none = extinct 3/10",
+      "feeds": "ucf.md",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 43
+      },
+      "boundary": null,
+      "entry": null,
+      "claim": null,
+      "check": null
+    },
+    {
+      "word": "founding-diversity",
+      "label": "founding-diversity",
+      "tier": "confirmed",
+      "tier_raw": "confirmed",
+      "one_line": "diversity must precede the crisis; a floor can't reliably create it late (Exp 8b)",
+      "feeds": "Diversity Before Crisis",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 44
+      },
+      "boundary": null,
+      "entry": {
+        "file": "CONSTELLA_TO_EXPERIMENTS.md",
+        "line": 69
+      },
+      "claim": "strategic diversity must be present *at founding*; a floor can *preserve* a reserve but cannot reliably *create* one after an adaptive adversary has begun specializing.",
+      "check": {
+        "kind": "command",
+        "command": "alife-core b2 <seed> 20000 FOUND=diverse|mono FLOOR=targeted|none",
+        "subcommand": "b2",
+        "receipt": "`alife-core b2 <seed> 20000 FOUND=diverse|mono FLOOR=targeted|none`.",
+        "source": {
+          "file": "CONSTELLA_TO_EXPERIMENTS.md",
+          "line": 80
+        }
+      }
+    },
+    {
+      "word": "entrainment",
+      "label": "entrainment",
+      "tier": "confirmed",
+      "tier_raw": "confirmed",
+      "one_line": "internal clock locks to & tracks a predictable rhythm; nature+nurture",
+      "feeds": "needs a home → governance cadence",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 45
+      },
+      "boundary": null,
+      "entry": {
+        "file": "CONSTELLA_TO_EXPERIMENTS.md",
+        "line": 85
+      },
+      "claim": "under a predictable periodic resource rhythm, a population's internal clock **locks to the environment's period and tracks it**; phase alignment is driven mainly by **nurture** (environmental calibration) with **nature** (heritable phase) adding on top.",
+      "check": {
+        "kind": "command",
+        "command": "alife-core b3 <seed> 20000",
+        "subcommand": "b3",
+        "receipt": "`alife-core b3 <seed> 20000` with `P=/HARVEST=/BGDRAIN=/CALIB=/INHERIT=`.",
+        "source": {
+          "file": "CONSTELLA_TO_EXPERIMENTS.md",
+          "line": 97
+        }
+      }
+    },
+    {
+      "word": "adaptation-speed-limit",
+      "label": "adaptation-speed-limit",
+      "tier": "confirmed",
+      "tier_raw": "confirmed",
+      "one_line": "collapse is the adversary/agent speed *ratio*, not resources (Exp 5)",
+      "feeds": "tokens_astris_auctor.md",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 46
+      },
+      "boundary": null,
+      "entry": {
+        "file": "CONSTELLA_TO_EXPERIMENTS.md",
+        "line": 104
+      },
+      "claim": "under an adaptive adversary, collapse is governed by the **ratio** of the adversary's specialization speed to the agents' adaptation speed — not by absolute resources.",
+      "check": {
+        "kind": "command",
+        "command": "alife-core b2 <seed> 20000",
+        "subcommand": "b2",
+        "receipt": "`alife-core b2 <seed> 20000` with `RISE=/MUT=/FLOOR=targeted`; 3×5 ratio grid.",
+        "source": {
+          "file": "CONSTELLA_TO_EXPERIMENTS.md",
+          "line": 113
+        }
+      }
+    },
+    {
+      "word": "reintegration-over-exclusion",
+      "label": "reintegration-over-exclusion",
+      "tier": "confirmed",
+      "tier_raw": "confirmed",
+      "one_line": "restorative (repair+reintegrate) beats punitive (exclude); harm must be addressed",
+      "feeds": "penumbra_accord.md",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 47
+      },
+      "boundary": null,
+      "entry": {
+        "file": "CONSTELLA_TO_EXPERIMENTS.md",
+        "line": 120
+      },
+      "claim": "harm must be addressed (ignoring it collapses the community), and a **restorative** response (repair the victim + rehabilitate & keep the harm-doer) preserves the community's diversity that a **punitive** response (exclusion) erodes.",
+      "check": {
+        "kind": "command",
+        "command": "alife-core pen <seed> 30000",
+        "subcommand": "pen",
+        "receipt": "`alife-core pen <seed> 30000` with `RESP=none|punitive|restorative HARM=/GAIN=/DETECT=`.",
+        "source": {
+          "file": "CONSTELLA_TO_EXPERIMENTS.md",
+          "line": 132
+        }
+      }
+    },
+    {
+      "word": "transmission-trades-diversity",
+      "label": "transmission-trades-diversity",
+      "tier": "confirmed",
+      "tier_raw": "confirmed",
+      "one_line": "precedent-following is bounded/double-edged; coordinates but homogenizes (resolves Exp 8's 2/4)",
+      "feeds": "Civic Tome (Precedents)",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 48
+      },
+      "boundary": null,
+      "entry": {
+        "file": "CONSTELLA_TO_EXPERIMENTS.md",
+        "line": 137
+      },
+      "claim": "horizontal copying of the currently-successful strategy coordinates the community and can improve survival in a **narrow band**, but it **monotonically erodes standing diversity** and past a threshold causes **brittle collapse**. The effect is rate-dependent, not simply good or bad.",
+      "check": {
+        "kind": "command",
+        "command": "alife-core b2 <seed> 30000",
+        "subcommand": "b2",
+        "receipt": "`alife-core b2 <seed> 30000` with `TRANSMIT=/FLOOR=targeted FOUND=diverse`.",
+        "source": {
+          "file": "CONSTELLA_TO_EXPERIMENTS.md",
+          "line": 152
+        }
+      }
+    },
+    {
+      "word": "niche-maintains-diversity",
+      "label": "niche-maintains-diversity",
+      "tier": "confirmed",
+      "tier_raw": "confirmed",
+      "one_line": "a persistent spatial niche maintains diversity a uniform world converges away (amphiphile kernel)",
+      "feeds": "Diversity / predictability law",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 49
+      },
+      "boundary": null,
+      "entry": {
+        "file": "CONSTELLA_TO_EXPERIMENTS.md",
+        "line": 158
+      },
+      "claim": "a persistent **spatial niche structure** (distinct zones favoring different strategies, each with **independent carrying capacity**) MAINTAINS the strategic diversity a **uniform** environment converges away.",
+      "check": {
+        "kind": "command",
+        "command": "alife-core iface <seed> 15000",
+        "subcommand": "iface",
+        "receipt": "`alife-core iface <seed> 15000` with `ZONES=split|uniform DENS=5000 PEN=10`.",
+        "source": {
+          "file": "CONSTELLA_TO_EXPERIMENTS.md",
+          "line": 171
+        }
+      }
+    },
+    {
+      "word": "predictability-law",
+      "label": "predictability law",
+      "tier": "asserted",
+      "tier_raw": "asserted (spine + diversify-half supported)",
+      "one_line": "predictable→converge / unpredictable-with-a-niche→diversify",
+      "feeds": "SYNTHESIS.md",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 50
+      },
+      "boundary": null,
+      "entry": null,
+      "claim": null,
+      "check": null
+    },
+    {
+      "word": "unpredictability-is-structure-dependent",
+      "label": "unpredictability is structure-dependent",
+      "tier": "asserted",
+      "tier_raw": "asserted",
+      "one_line": "variance helps only with a differentially-exposed reservoir",
+      "feeds": null,
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 51
+      },
+      "boundary": null,
+      "entry": null,
+      "claim": null,
+      "check": null
+    },
+    {
+      "word": "regularity-buffers-uniform-stress",
+      "label": "regularity-buffers-uniform-stress",
+      "tier": "candidate",
+      "tier_raw": "candidate",
+      "one_line": "under uniform stress, regular timing beats random (14-seed monotonic)",
+      "feeds": null,
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 52
+      },
+      "boundary": null,
+      "entry": null,
+      "claim": null,
+      "check": null
+    },
+    {
+      "word": "metronome-vs-reprieve",
+      "label": "metronome-vs-reprieve",
+      "tier": "refuted",
+      "tier_raw": "refuted (general) → bounded",
+      "one_line": "predictable-relentless deadlier than random ONLY under differential stress",
+      "feeds": null,
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 53
+      },
+      "boundary": null,
+      "entry": null,
+      "claim": null,
+      "check": null
+    },
+    {
+      "word": "seasonal-floor",
+      "label": "seasonal-floor",
+      "tier": "refuted",
+      "tier_raw": "refuted",
+      "one_line": "floor not a clean positive under cyclical drain; the 89.2% never held",
+      "feeds": null,
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 54
+      },
+      "boundary": null,
+      "entry": null,
+      "claim": null,
+      "check": null
+    },
+    {
+      "word": "89-2-anticipatory-shielding",
+      "label": "89.2% anticipatory shielding",
+      "tier": "refuted",
+      "tier_raw": "refuted",
+      "one_line": "floor not a clean positive under cyclical drain; the 89.2% never held",
+      "feeds": null,
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 54
+      },
+      "boundary": null,
+      "entry": null,
+      "claim": null,
+      "check": null
+    }
+  ]
+}
