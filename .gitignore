@@ -1,1 +1,5 @@
 fossils/*.json
+
+# Python bytecode (regenerated on every run)
+__pycache__/
+*.pyc
