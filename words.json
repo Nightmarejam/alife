@@ -247,7 +247,7 @@
         "kind": "command",
         "command": "alife-core b3 <seed> 20000",
         "subcommand": "b3",
-        "receipt": "`alife-core b3 <seed> 20000` with `P=/HARVEST=/BGDRAIN=/CALIB=/INHERIT=`.",
+        "receipt": "`alife-core b3 <seed> 20000` with `P=40|60 HARVEST=100 BGDRAIN=2 CALIB=0|1 INHERIT=0|1` (the HARVEST and BGDRAIN values are from commit 3e4b657; they were missing here until 2026-12-31).",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
           "line": 97
@@ -268,7 +268,7 @@
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 104
+        "line": 105
       },
       "claim": "under an adaptive adversary, collapse is governed by the **ratio** of the adversary's specialization speed to the agents' adaptation speed — not by absolute resources.",
       "check": {
@@ -278,7 +278,7 @@
         "receipt": "`alife-core b2 <seed> 20000` with `RISE=/MUT=/FLOOR=targeted`; 3×5 ratio grid.",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 113
+          "line": 115
         }
       }
     },
@@ -296,17 +296,17 @@
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 120
+        "line": 122
       },
       "claim": "harm must be addressed (ignoring it collapses the community), and a **restorative** response (repair the victim + rehabilitate & keep the harm-doer) preserves the community's diversity that a **punitive** response (exclusion) erodes.",
       "check": {
         "kind": "command",
         "command": "alife-core pen <seed> 30000",
         "subcommand": "pen",
-        "receipt": "`alife-core pen <seed> 30000` with `RESP=none|punitive|restorative HARM=/GAIN=/DETECT=`.",
+        "receipt": "`alife-core pen <seed> 30000` with `RESP=none|punitive|restorative HARM=40 GAIN=20 DETECT=0.1` (the GAIN value is from commit d32ae96; it was missing here until 2026-12-31).",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 132
+          "line": 134
         }
       }
     },
@@ -324,7 +324,7 @@
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 137
+        "line": 140
       },
       "claim": "horizontal copying of the currently-successful strategy coordinates the community and can improve survival in a **narrow band**, but it **monotonically erodes standing diversity** and past a threshold causes **brittle collapse**. The effect is rate-dependent, not simply good or bad.",
       "check": {
@@ -334,7 +334,7 @@
         "receipt": "`alife-core b2 <seed> 30000` with `TRANSMIT=/FLOOR=targeted FOUND=diverse`.",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 152
+          "line": 155
         }
       }
     },
@@ -352,7 +352,7 @@
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 158
+        "line": 161
       },
       "claim": "a persistent **spatial niche structure** (distinct zones favoring different strategies, each with **independent carrying capacity**) MAINTAINS the strategic diversity a **uniform** environment converges away.",
       "check": {
@@ -362,7 +362,7 @@
         "receipt": "`alife-core iface <seed> 15000` with `ZONES=split|uniform DENS=5000 PEN=10`.",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 171
+          "line": 174
         }
       }
     },

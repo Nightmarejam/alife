@@ -75,12 +75,15 @@ Experiment 8.2 implemented a simplified approach:
 experiment_parameters = {
     'population': 30,
     'max_ticks': 20000,
-    'transmission_range': 80,
-    'transmission_probability': 0.15,
+    'transmission_range': 100,
+    'transmission_probability': 0.1,
     'protocol_creation_rate': 0.02,
-    'memory_capacity': 10
+    'memory_capacity': 5
 }
 ```
+
+*Corrected 2026-12-31: this block listed range 80, probability 0.15 and memory 10. The saved result file and
+`experiments/exp8_simple_transmission.py` both have 100, 0.1 and 5.*
 
 ---
 
@@ -135,9 +138,9 @@ transmission_analysis = {
 4. **Memory Management**: Sufficient capacity for protocol retention
 
 ### **Critical Parameters**
-- **Transmission Range**: 80 units enabled effective agent interaction
-- **Transmission Probability**: 15% provided balanced exchange rate
-- **Memory Capacity**: 10 protocols per agent allowed diversity
+- **Transmission Range**: 100 units enabled effective agent interaction
+- **Transmission Probability**: 10% provided balanced exchange rate
+- **Memory Capacity**: 5 protocols per agent allowed diversity
 - **Creation Rate**: 2% enabled steady protocol innovation
 
 ---

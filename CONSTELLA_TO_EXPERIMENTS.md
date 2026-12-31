@@ -94,7 +94,8 @@ Words the sandbox can already produce, with their current tier:
   - **fails when (boundaries):** long period / gentle economy (P≥80–100 → the pulse becomes optional, the
     economy sustains agents without it → nothing selects for locking → entrainment ~0–24%); and harsh
     drain (starve before the pulse). *Entrainment needs the rhythm to matter.*
-  - **receipt:** `alife-core b3 <seed> 20000` with `P=/HARVEST=/BGDRAIN=/CALIB=/INHERIT=`.
+  - **receipt:** `alife-core b3 <seed> 20000` with `P=40|60 HARVEST=100 BGDRAIN=2 CALIB=0|1 INHERIT=0|1`
+    (the HARVEST and BGDRAIN values are from commit 3e4b657; they were missing here until 2026-12-31).
   Grounds Jonathan's *"nature vs nurture is always both, in different ratios"* empirically, and links to
   the predictability law (`SYNTHESIS.md`): entrainment is the endogenous strategy a **predictable**
   environment enables — when the rhythm is regular, nature (the internal clock) can take over. → feeds
@@ -106,7 +107,8 @@ Words the sandbox can already produce, with their current tier:
     specialization speed to the agents' adaptation speed — not by absolute resources.
   - **tier:** confirmed (Rust, 12-seed, ratio demonstrated).
   - **holds when:** adaptive adversary + targeted floor. Survival falls as adversary `RISE` climbs (10/14
-    → 6/14 above RISE≈0.015) AND rises as agent mutation rate `MUT` climbs; the ~50%-survival threshold
+    → 6/14 above RISE≈0.015; these two counts are out of 14 seeds, not the grid's 12, and the record doesn't
+    say which run they come from) AND rises as agent mutation rate `MUT` climbs; the ~50%-survival threshold
     `RISE` **scales with `MUT`** (0.5→≈0.01, 1.0→≈0.02, 2.0→≈0.05) — so it's the ratio, not the rate.
   - **fails when (boundary):** at extreme adversary speed even fast agents fail (RISE=0.1); and very high
     `MUT` can *destabilize* (too much mutation loses good genomes) — the ratio law holds in a mid-range.
@@ -129,7 +131,8 @@ Words the sandbox can already produce, with their current tier:
     metrics and any intervention costs some diversity — so the claim needs harm that actually threatens the
     community. The restorative advantage **scales with recurrence**: the punitive/restorative diversity gap
     widens as detection worsens (30/35 at DETECT=1.0 → 22/33 at 0.1) — exclusion's cost is *cumulative*.
-  - **receipt:** `alife-core pen <seed> 30000` with `RESP=none|punitive|restorative HARM=/GAIN=/DETECT=`.
+  - **receipt:** `alife-core pen <seed> 30000` with `RESP=none|punitive|restorative HARM=40 GAIN=20 DETECT=0.1`
+    (the GAIN value is from commit d32ae96; it was missing here until 2026-12-31).
   - **feeds `Penumbra_Accord.md`** (restorative-over-punitive; reintegration returns participants to full
     standing) — the doc's central claim, now with a sandbox receipt. First activation of the dormant `toxin`.
   **C3 CONFIRMATION (cultural transmission, 2026-07-09, Rust, 10-seed) — resolves Exp 8's mixed 2/4.**
@@ -178,6 +181,7 @@ Words the sandbox can already produce, with their current tier:
   **`transitional-scaffolding` — ATTEMPTED, NOT REPRODUCED (2026-07-11, Rust b2, 10-seed). Honest negative.**
   Tried to give the Penumbra *gamer-lifecycle* claim (Exp 9: minimum-compliance "gamers" peak in founding
   fragility, fade at stability) a Rust receipt by tracking the floor-dependent fraction over 8 windows.
+  (Run length was not written down. The seed 1 and seed 5 figures below come back at 30,000 ticks, not 20,000.)
   Result: peak-then-fade in only **4/8 survivors** (others flat or *growing*: seed 1 5%→10%, seed 5 14%→20%),
   and it does **not** correlate with stabilization (seeds 1 & 5 stabilized — adapt 0.06–0.09 — yet gamers
   grew). **Diagnosis:** the "gamer" proxy (floor-topped-up minority-defense agents) is small/noisy, and the
@@ -456,7 +460,8 @@ REVISES the single-seed (42) v4 conclusion:
 | 2024 | extinct @4073 | frozen 800/30 | no fire → extinct @2061 |
 
 **Revised finding (multi-seed changes the story):**
-- FLOOR (unconditional): frozen composition in ALL 5 seeds — stasis is robust/reproducible.
+- FLOOR (unconditional): the leading group never changes in any of the 5 seeds, and the composition stays
+  frozen to the end in 4 of them — stasis is reproducible. (Seed 100: see the correction below.)
 - NO-FLOOR: fragile — 2/5 hard-extinct; the rest reduced to a lone monoculture survivor.
 - PULSE (targeted): the reserve mechanism FIRES in 3/5 seeds (1x, 2x, 5x) — so "the targeted
   floor lets a preserved minority become the winner" is REPRODUCIBLE across seeds, not a
@@ -475,6 +480,19 @@ add the accountability cap to damp overshoot and make turnover reliable. (Metric
 NO-FLOOR "survived" = a lone survivor, effectively dead; a finer liveness metric would score
 it worse.)
 
+**Correction 2026-12-31 (re-run of the same 5 seeds; the table above is unchanged):**
+- *Unconditional floor, seed 100.* This section said "frozen composition in ALL 5 seeds". Seed 100 holds
+  578/40 through six flips, then the smaller group grows and it ends at 578/252. The leader never changes.
+  (To see these columns, use an engine from before commit c6e4824, which changed the gene the display counts.)
+- *Targeted pulse, seed 100.* The table says "no fire" and the v5 table below says "rd2". Neither is a stable
+  number. This run ends with 2 agents carrying 2 different genomes, so the "winner" is a tie, and the tie is broken
+  differently each time the program runs (repeats of the same command gave 1, 2, 3 and 4). The 3/5 rests on seeds
+  42, 7 and 123, whose counts (1x, 2x, 5x) came back as recorded.
+- *Targeted pulse, what "survived" means.* The metric caveat above applies here too: seed 7 ends with 6 agents and
+  seed 100 with 2. Only seed 123 ends with a large population (over 1,000).
+- *No floor.* The minority also takes over without any floor in seed 7 (at the first two flips) and in seed 2024
+  (at the first flip), before those populations crash. So a takeover alone doesn't show that the floor caused it.
+
 ## FIFTH RESULT — accountability cap (v5): a survival-drain cap COLLAPSES the system
 Built `dmech <seed> <ticks> capped`: the v4 targeted pulse PLUS an accountability cap — an
 over-represented trait-group (share > 0.70) pays an entrenchment energy drain/tick ("keep the
@@ -487,6 +505,10 @@ strong removable"). Tested CAP_PENALTY = 6 and 2, 5 seeds each.
 | 100 | rd2, surv | ext@136 | ext@350 |
 | 123 | rd5, surv | ext@242 | rd1, ext@4070 |
 | 2024 | rd0, ext@2061 | ext@145 | ext@304 |
+
+*Receipt (added 2026-12-31):* `alife-core dmech <seed> 20000 capped`, built at commit 9a5b67a with `CAP_PENALTY`
+set to 6 or 2 in `sim.rs`. Later engines replaced this drain with a reproduction throttle (v6), so today's
+`capped` arm runs a different test.
 
 **Finding (honest NEGATIVE): a cap implemented as a SURVIVAL DRAIN collapses the system at every
 magnitude** — 5/5 extinct, mostly BEFORE the first shock (tick ~150–460), because the cap fires
@@ -633,11 +655,16 @@ prediction)**. Same reactive-only strict-emergence setup (no seeded anticipators
 | 123 | 852 | 0 / 95 | 237 |
 | 2024 | 1009 | 0 / 267 | 576 |
 
+*Engine note 2026-12-31:* this table was made with the engine at commit e7ba84a, which still gives every number
+in it. The next commit (a3ee235) changed how FLEE works. With today's engine, seeds 7, 100 and 123 give the same
+events, seed 42 gives 110 and seed 2024 gives 9. All 5 seeds still fire, so the verdict below is unaffected.
+
 **Verdict — `anticipation` CONFIRMED at the strict-emergence bar (conditional):**
 - Functional anticipation (negative gaps) fires in **5/5 seeds** (vs 2/5 in V1) → clears the
   pre-registered ≥3/5 bar. Foresight emerges unseeded, works, and reproduces under global pressure.
-- PROC_PREDICT is STRONGLY selected — peaks 50–267 (vs V1's 0–3). Under pervasive threat (esp.
-  stealth), anticipation is a *dominant* response, not a rarity.
+- PROC_PREDICT is STRONGLY selected in 3 of the 5 seeds — peaks 51, 95 and 267 (vs V1's 0–3). Seeds 42 and
+  100 peaked at only 4 and 2. Under pervasive threat (esp. stealth), anticipation can become a widespread
+  response, but not in every seed. *(Corrected 2026-12-31: this said "peaks 50–267" and "dominant".)*
 - **V1's mechanistic hypothesis VINDICATED**, and predicted in advance (not post-hoc): anticipation
   was rare in V1 *only* because selection was weak/local. This is hypothesis→test→confirm, not
   goalpost-moving — the two conditions are both receipts.

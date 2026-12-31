@@ -44,6 +44,10 @@ Where the "solid full picture" isn't there yet:
     — **2 of 4 hypotheses failed**, and only **3 generations** ran. This directly
     **contradicts the old inflated "cultural evolution breakthrough (17,205 transmissions)"**
     claim — the sim's own honest record says transmission and persistence did *not* hold.
+    *(Note 2026-12-31: these are two different experiments. The run described here has no result file in this
+    repo. The saved file, `results/experiment_8/cultural_transmission_results.json`, is the simpler Exp 8.2: it
+    holds the 17,205 count and passes 4 of 4 criteria of its own, which test sharing and spread but not
+    persistence across generations.)*
   - **band2 cooperation noise sweep**: the A-vs-B score gap oscillates around zero
     (+0.20, −0.11, +0.01, −0.03 …) and the hypothesis flips run to run. That's a **null
     result at noise level**, on tiny 15-tick / 30-agent runs.

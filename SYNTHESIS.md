@@ -1,5 +1,5 @@
 # Synthesis — what the ALife experiments say together
-*2026-07-08. Tier: **asserted** (a pattern across confirmed results, not itself yet confirmed). One
+*2026-07-08. Tier: **asserted** (a pattern across confirmed and boundary results, not itself yet confirmed). One
 load-bearing claim is untested — flagged below and tested in this same doc.*
 
 The individual results (`civic-floor`, its seasons boundary, `anticipation`, `metabolic-thrift`,
@@ -24,7 +24,7 @@ buffering, convergence-under-cycles) are not independent. They circle a single a
 | `anticipation` (global/regular waves 5/5; local/irregular refuted) | predictable → converge | predictable pressure lets foresight evolve; unpredictable pressure starves it |
 | `metabolic-thrift` (seasons Step 1) | predictable-cyclical → converge | a predictable cycle → converge on the cheapest all-weather regulator |
 | buffering (seasons Step 2) | predictable-cyclical → converge | population absorbs a predictable cycle internally; no diversity needed |
-| convergence-under-cycles (seasons Step 4) | predictable-cyclical → converge | even a *direction-flipping* predictable cycle converges |
+| convergence-under-cycles (seasons Step 4; a boundary result, **not a confirmed word**) | predictable-cyclical → converge | even a *direction-flipping* predictable cycle usually converges (27 of 31 surviving populations in the 2026-12-31 re-run) |
 | `civic-floor` + `diversity-reserve` (dmech) | unpredictable-shift → diversify | abrupt regime flip **+ new niche** → floor-preserved reserve becomes the winner |
 | civic-floor boundary (seasons Step 3) | predictable-cyclical → floor overhead | under a predictable cycle the floor is marginal-to-harmful (overshoot) |
 
