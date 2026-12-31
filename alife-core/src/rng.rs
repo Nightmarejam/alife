@@ -5,6 +5,9 @@
 // completely from step 1 and no fossil can ever hash-match. So we don't use Rust's RNG —
 // we reproduce Python's Mersenne Twister exactly: same seeding, same draws, same bits.
 // Validated against `python3 -c "random.seed(42); random.random()"` etc.
+//
+// Derived from mt19937ar.c (Matsumoto and Nishimura) and CPython. Their licenses are in
+// THIRD_PARTY_NOTICES.md at the repo root.
 
 const N: usize = 624;
 const M: usize = 397;

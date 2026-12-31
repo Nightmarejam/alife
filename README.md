@@ -151,3 +151,9 @@ FAITHH reads.
 2. Continue earning words: run seeded experiments at scale, banking confirmed / honest-negative.
 3. Nomenclature pipeline → the exported dataset → FAITHH ingestion (gated on the rig).
 4. Future track: convergence of "cultural universals" across independent populations.
+
+## License
+
+Copyright 2026 Jonathan Morales (Nightmarejam). Licensed under [Apache 2.0](LICENSE), except the
+random number generator in `alife-core/src/rng.rs`, which is ported from other people's code and keeps
+their terms: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
