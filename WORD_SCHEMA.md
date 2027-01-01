@@ -34,7 +34,9 @@ it is the highest-value training signal (it teaches "it depends, here's when" in
 
 | word | tier | feeds | one-line |
 |---|---|---|---|
-| carrying-capacity, predation, thermal-death, selection | confirmed | (base ecology) | validated exp0 primitives |
+| predation, thermal-death | confirmed | (base ecology) | validated exp0 primitives |
+| `selection` | confirmed | (base ecology) | a helpful trait takes over under pressure (12/12); a useless one only by luck (7/12) |
+| `carrying-capacity` | candidate | (base ecology) | tested, unclear (8/12): food sets the level once a population gets going, but small starts on half food can die out |
 | `civic-floor` → resilience | confirmed | `ucf.md` | a floor raises whole-system resilience under shifting pressure |
 | — its boundary | confirmed-boundary | `ucf.md` | context-dependent: marginal/harmful under cyclical drain (overshoot) |
 | `anticipation` | confirmed (bounded) | Civic Tome | foresight emerges under global/predictable pressure (5/5); fails local (supersedes 89.2%) |
@@ -53,6 +55,6 @@ it is the highest-value training signal (it teaches "it depends, here's when" in
 | `metronome-vs-reprieve` | refuted (general) → bounded | — | predictable-relentless deadlier than random ONLY under differential stress |
 | `seasonal-floor`; "89.2% anticipatory shielding" | refuted | — | floor not a clean positive under cyclical drain; the 89.2% never held |
 
-**~14 confirmed headline words** toward the ≥20 goal. Full schema entries (with all six fields) live in
+**~13 confirmed headline words** toward the ≥20 goal. Full schema entries (with all six fields) live in
 `CONSTELLA_TO_EXPERIMENTS.md`; the constitution's copy is the evidence bridge. This table is the index +
 the dataset's row shape.

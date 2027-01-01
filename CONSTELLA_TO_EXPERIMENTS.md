@@ -28,9 +28,34 @@ then it's `speculative` — a claim, not a word.
 
 ## The starter FAITHH vocabulary (tiered — this IS the language set)
 Words the sandbox can already produce, with their current tier:
-- **CONFIRMED (base ecology — earned, usable now):** *carrying-capacity*, *predation*,
-  *thermal-death*, *selection*. (From the validated exp0 + the exp5 extraction:
-  predation & thermal death recur across seeds.)
+- **CONFIRMED (base ecology — earned, usable now):** *predation*, *thermal-death*, *selection*.
+  (From the validated exp0 + the exp5 extraction: predation & thermal death recur across seeds.
+  Selection was tested on 2026-12-31, below. Carrying-capacity was listed here until the same day.)
+  **BASE-WORD TESTS (2026-12-31, Rust, 12 seeds, marks fixed in `BASE_WORDS_TEST_PLAN.md` before the
+  runs; every output line is in `results/base-words/`).**
+  - **word:** `selection`
+  - **claim:** when a trait helps creatures survive, it takes over the population because it helps, not by luck.
+  - **tier:** confirmed (Rust, 12-seed).
+  - **holds when:** waves that agents can sense cross the whole world. A shield given to a random half of the
+    population took over in 12/12 seeds, and its carriers died less often per wave contact in 12/12.
+  - **fails when (boundary):** the trait doesn't help. A mark that does nothing won 7/12 under the same waves, about
+    what luck gives, and one of those populations died out. Not covered: waves that come with no warning (they were
+    off), and whether a shield spreads without waves. The no-wave worlds stood still (no births or deaths after the
+    split, because the crowding rule blocks births at that headcount), so their 0/12 could not have come out otherwise.
+  - **receipt:** `alife-core select <seed> 40000` with `TRAIT=shield|mark WAVES=on|off`, seeds 3001 to 3012.
+  Second entry, **unclear: 8 of 12 seeds met every mark, and a pass needed 10.**
+  - **word:** `carrying-capacity`
+  - **claim:** in a steady world, the population settles at a level set by how much food there is, not by how many
+    creatures it started with.
+  - **tier:** candidate (tested on 12 seeds, unclear).
+  - **holds when:** the built-in crowding rule is off and the population gets going. With normal food it settled at
+    27,200 to 32,300 from a start of 50, and within 13% of that from a start of 12,000, in 12/12 seeds. Half the
+    food gave 47% to 55% of the level in 8/12.
+  - **fails when (boundary):** food is halved and only 50 creatures start. In 4/12 seeds that population never
+    passed 84 and ended at 0 to 2, so there the small start decided the outcome. With the crowding rule on, half
+    food kept at least 90% of the level in 5/12, short of the 10 needed to say the rule alone sets the base level.
+  - **receipt:** `alife-core capacity <seed> 40000` with `FOOD=normal|half START=50|12000 CROWD=off|on`, seeds 3001
+    to 3012.
 - **CONFIRMED (civic floor — earned 2026-07, Rust multi-seed; see consolidated section below):**
   *civic-floor* (→ resilience); *dignity-floor* vs *diversity-maintenance-pulse* (two distinct
   mechanisms); *diversity-reserve* (a targeted floor lets a preserved minority become the winner

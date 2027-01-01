@@ -14,26 +14,10 @@
   },
   "counts": {
     "words": 22,
-    "with_check": 7,
-    "without_check": 15
+    "with_check": 9,
+    "without_check": 13
   },
   "words": [
-    {
-      "word": "carrying-capacity",
-      "label": "carrying-capacity",
-      "tier": "confirmed",
-      "tier_raw": "confirmed",
-      "one_line": "validated exp0 primitives",
-      "feeds": "(base ecology)",
-      "definition": {
-        "file": "WORD_SCHEMA.md",
-        "line": 37
-      },
-      "boundary": null,
-      "entry": null,
-      "claim": null,
-      "check": null
-    },
     {
       "word": "predation",
       "label": "predation",
@@ -71,16 +55,56 @@
       "label": "selection",
       "tier": "confirmed",
       "tier_raw": "confirmed",
-      "one_line": "validated exp0 primitives",
+      "one_line": "a helpful trait takes over under pressure (12/12); a useless one only by luck (7/12)",
       "feeds": "(base ecology)",
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 37
+        "line": 38
       },
       "boundary": null,
-      "entry": null,
-      "claim": null,
-      "check": null
+      "entry": {
+        "file": "CONSTELLA_TO_EXPERIMENTS.md",
+        "line": 36
+      },
+      "claim": "when a trait helps creatures survive, it takes over the population because it helps, not by luck.",
+      "check": {
+        "kind": "command",
+        "command": "alife-core select <seed> 40000",
+        "subcommand": "select",
+        "receipt": "`alife-core select <seed> 40000` with `TRAIT=shield|mark WAVES=on|off`, seeds 3001 to 3012.",
+        "source": {
+          "file": "CONSTELLA_TO_EXPERIMENTS.md",
+          "line": 45
+        }
+      }
+    },
+    {
+      "word": "carrying-capacity",
+      "label": "carrying-capacity",
+      "tier": "candidate",
+      "tier_raw": "candidate",
+      "one_line": "tested, unclear (8/12): food sets the level once a population gets going, but small starts on half food can die out",
+      "feeds": "(base ecology)",
+      "definition": {
+        "file": "WORD_SCHEMA.md",
+        "line": 39
+      },
+      "boundary": null,
+      "entry": {
+        "file": "CONSTELLA_TO_EXPERIMENTS.md",
+        "line": 47
+      },
+      "claim": "in a steady world, the population settles at a level set by how much food there is, not by how many creatures it started with.",
+      "check": {
+        "kind": "command",
+        "command": "alife-core capacity <seed> 40000",
+        "subcommand": "capacity",
+        "receipt": "`alife-core capacity <seed> 40000` with `FOOD=normal|half START=50|12000 CROWD=off|on`, seeds 3001 to 3012.",
+        "source": {
+          "file": "CONSTELLA_TO_EXPERIMENTS.md",
+          "line": 57
+        }
+      }
     },
     {
       "word": "civic-floor",
@@ -91,7 +115,7 @@
       "feeds": "ucf.md",
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 38
+        "line": 40
       },
       "boundary": {
         "tier": "confirmed-boundary",
@@ -99,7 +123,7 @@
         "one_line": "context-dependent: marginal/harmful under cyclical drain (overshoot)",
         "definition": {
           "file": "WORD_SCHEMA.md",
-          "line": 39
+          "line": 41
         }
       },
       "entry": null,
@@ -115,7 +139,7 @@
       "feeds": "Civic Tome",
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 40
+        "line": 42
       },
       "boundary": null,
       "entry": null,
@@ -131,7 +155,7 @@
       "feeds": "(seasons)",
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 41
+        "line": 43
       },
       "boundary": null,
       "entry": null,
@@ -147,12 +171,12 @@
       "feeds": "ucf.md",
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 42
+        "line": 44
       },
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 50
+        "line": 75
       },
       "claim": "a floor that preserves only MINORITY strategies keeps an adaptive adversary from ever specializing (adapt stays low) → the system stays both ALIVE and ADAPTIVE.",
       "check": {
@@ -162,7 +186,7 @@
         "receipt": "`alife-core b2 <seed> 20000` with `FLOOR=targeted`; adapt table in the B2 log.",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 58
+          "line": 83
         }
       }
     },
@@ -175,7 +199,7 @@
       "feeds": "ucf.md",
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 43
+        "line": 45
       },
       "boundary": null,
       "entry": null,
@@ -191,7 +215,7 @@
       "feeds": "ucf.md",
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 43
+        "line": 45
       },
       "boundary": null,
       "entry": null,
@@ -207,12 +231,12 @@
       "feeds": "Diversity Before Crisis",
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 44
+        "line": 46
       },
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 69
+        "line": 94
       },
       "claim": "strategic diversity must be present *at founding*; a floor can *preserve* a reserve but cannot reliably *create* one after an adaptive adversary has begun specializing.",
       "check": {
@@ -222,7 +246,7 @@
         "receipt": "`alife-core b2 <seed> 20000 FOUND=diverse|mono FLOOR=targeted|none`.",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 80
+          "line": 105
         }
       }
     },
@@ -235,12 +259,12 @@
       "feeds": "needs a home → governance cadence",
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 45
+        "line": 47
       },
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 85
+        "line": 110
       },
       "claim": "under a predictable periodic resource rhythm, a population's internal clock **locks to the environment's period and tracks it**; phase alignment is driven mainly by **nurture** (environmental calibration) with **nature** (heritable phase) adding on top.",
       "check": {
@@ -250,7 +274,7 @@
         "receipt": "`alife-core b3 <seed> 20000` with `P=40|60 HARVEST=100 BGDRAIN=2 CALIB=0|1 INHERIT=0|1` (the HARVEST and BGDRAIN values are from commit 3e4b657; they were missing here until 2026-12-31).",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 97
+          "line": 122
         }
       }
     },
@@ -263,12 +287,12 @@
       "feeds": "tokens_astris_auctor.md",
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 46
+        "line": 48
       },
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 105
+        "line": 130
       },
       "claim": "under an adaptive adversary, collapse is governed by the **ratio** of the adversary's specialization speed to the agents' adaptation speed — not by absolute resources.",
       "check": {
@@ -278,7 +302,7 @@
         "receipt": "`alife-core b2 <seed> 20000` with `RISE=/MUT=/FLOOR=targeted`; 3×5 ratio grid.",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 115
+          "line": 140
         }
       }
     },
@@ -291,12 +315,12 @@
       "feeds": "penumbra_accord.md",
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 47
+        "line": 49
       },
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 122
+        "line": 147
       },
       "claim": "harm must be addressed (ignoring it collapses the community), and a **restorative** response (repair the victim + rehabilitate & keep the harm-doer) preserves the community's diversity that a **punitive** response (exclusion) erodes.",
       "check": {
@@ -306,7 +330,7 @@
         "receipt": "`alife-core pen <seed> 30000` with `RESP=none|punitive|restorative HARM=40 GAIN=20 DETECT=0.1` (the GAIN value is from commit d32ae96; it was missing here until 2026-12-31).",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 134
+          "line": 159
         }
       }
     },
@@ -319,12 +343,12 @@
       "feeds": "Civic Tome (Precedents)",
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 48
+        "line": 50
       },
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 140
+        "line": 165
       },
       "claim": "horizontal copying of the currently-successful strategy coordinates the community and can improve survival in a **narrow band**, but it **monotonically erodes standing diversity** and past a threshold causes **brittle collapse**. The effect is rate-dependent, not simply good or bad.",
       "check": {
@@ -334,7 +358,7 @@
         "receipt": "`alife-core b2 <seed> 30000` with `TRANSMIT=/FLOOR=targeted FOUND=diverse`.",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 155
+          "line": 180
         }
       }
     },
@@ -347,12 +371,12 @@
       "feeds": "Diversity / predictability law",
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 49
+        "line": 51
       },
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 161
+        "line": 186
       },
       "claim": "a persistent **spatial niche structure** (distinct zones favoring different strategies, each with **independent carrying capacity**) MAINTAINS the strategic diversity a **uniform** environment converges away.",
       "check": {
@@ -362,7 +386,7 @@
         "receipt": "`alife-core iface <seed> 15000` with `ZONES=split|uniform DENS=5000 PEN=10`.",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 174
+          "line": 199
         }
       }
     },
@@ -375,7 +399,7 @@
       "feeds": "SYNTHESIS.md",
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 50
+        "line": 52
       },
       "boundary": null,
       "entry": null,
@@ -391,7 +415,7 @@
       "feeds": null,
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 51
+        "line": 53
       },
       "boundary": null,
       "entry": null,
@@ -407,7 +431,7 @@
       "feeds": null,
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 52
+        "line": 54
       },
       "boundary": null,
       "entry": null,
@@ -423,7 +447,7 @@
       "feeds": null,
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 53
+        "line": 55
       },
       "boundary": null,
       "entry": null,
@@ -439,7 +463,7 @@
       "feeds": null,
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 54
+        "line": 56
       },
       "boundary": null,
       "entry": null,
@@ -455,7 +479,7 @@
       "feeds": null,
       "definition": {
         "file": "WORD_SCHEMA.md",
-        "line": 54
+        "line": 56
       },
       "boundary": null,
       "entry": null,
