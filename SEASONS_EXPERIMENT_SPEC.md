@@ -99,15 +99,20 @@ runaway collapse (often to a single survivor or extinction). The threshold is sh
 right at the edge — a genuine **resilience limit**, and it hands Step 3 its exact test regime.
 
 **Finding 2 — robust metabolic-thrift selection (NOT active torpor).** Where populations survive, the
-winning REGULATE op is *always* from the cheap set — `low-cut`(1, the real −1 cost-cutter), `crit-cut`(5),
-or `none`(0) — never a costly always-pay regulator. `REGULATE_COSTS=[0,0,1,1,1,0,1,2]`: ops 3/4/6 burn
-1/tick and op 7 (`adaptive`) burns 2/tick *every tick*. Selection purges them under the chronic winter
-squeeze. **Counterintuitive core result:** the intuitive "torpor" op (7 `adaptive`, cuts −1 when low)
+winning REGULATE op is almost always from the cheap set — `low-cut`(1, the real −1 cost-cutter), `crit-cut`(5),
+or `none`(0) — not a costly always-pay regulator. `REGULATE_COSTS=[0,0,1,1,1,0,1,2]`: ops 2/3/4/6 burn
+1/tick and op 7 (`adaptive`) burns 2/tick *every tick*. Selection keeps them rare or removes them under the
+chronic winter squeeze, with one exception in these seeds (see the correction below). **Counterintuitive core result:** the intuitive "torpor" op (7 `adaptive`, cuts −1 when low)
 gets *eliminated* because its 2/tick base cost outweighs its discount — cheap **inaction/thrift** beats
 costly **active downregulation**. At amp 1 the genuine cost-cutter `low-cut` co-dominates with the
 zero-cost ops (seed 42: low-cut 465 / crit-cut 417; seed 999: low-cut 874). *Which* zero-cost op wins is
 drift; the *cheapness* is selected. Refines the candidate word: **torpor only pays if the regulation
 itself is nearly free.**
+
+*Correction 2026-12-31:* this finding said "always" and "never", and left op 2 (`burst`, 1/tick) out of the
+costly ops. In a re-run of the same six seeds, the survival outcomes came back as recorded, and a cheap op won in
+10 of the 11 populations that stayed above one agent. The exception is seed 7 at amp 1, where `burst` ended as
+the largest group (420 of 841, against 399 for `low-cut`). `adaptive` never held more than 2 agents.
 
 **Finding 3 — cycle shows in energy, not (yet) in headcount.** At the survivable amp the population
 pins to carrying capacity (~880, flat across phases); the season reads as a mild mean-energy dip in deep
@@ -170,8 +175,9 @@ Swept floor strength across **16 seeds** in two independent season shapes.
 
 **Conclusion (regime-robust).** Under seasonal/cyclical pressure the floor is **not** the clean win it was
 under acute directional shocks:
-- **Moderate floors (20–80) give no detectable survival benefit** — 8–12/16 in both regimes, all within
-  binomial noise (±2) of the 11/16 baseline.
+- **Moderate floors (20–80) give no detectable survival benefit** — 8–12/16 in both regimes, against an
+  11/16 baseline. All but one are within ±2 (about one binomial standard deviation); floor 20 in sharp winter
+  is 3 below. *(Wording corrected 2026-12-31: this said "all within ±2". The table is unchanged.)*
 - **Only the maximal floor (120 = `REPRODUCTION_THRESHOLD`) reliably helps** — 15/16 in *both* regimes
   independently (combined 22/32 → 30/32, a real effect). But rescuing to full breeding energy essentially
   **abolishes winter mortality** — that's deleting the lean season, not riding it out.
@@ -200,8 +206,8 @@ verified) so the two strategies aren't separated by metabolic cost. Prediction g
 design): a flipping cycle should *reward diversity* (each group wins its half), completing the V3 story.
 
 **It does the opposite — the cycle CONVERGES.**
-- **No floor → monoculture.** Pure periodic flips collapse to one group (share 0%) at every period and
-  penalty tested. The intrinsically-stronger strategy wins (no locus is truly neutral — sense ops still
+- **No floor → monoculture, in most runs.** Pure periodic flips collapsed to one group (share 0%) in the runs
+  recorded here, whose seeds and count were not written down (see the re-run note below). The intrinsically-stronger strategy wins (no locus is truly neutral — sense ops still
   differ in foraging), and a strong-enough flip to overcome that (dirp 3) is simply *lethal* over a
   half-cycle → extinction.
 - **Floor preserves a reserve, but it is NOT load-bearing.** A mild flip (dirp 1) + `FLOOR=30` holds a
@@ -219,6 +225,12 @@ structure:**
 > load-bearing only under an **abrupt, unpredictable shift that opens a genuine new niche** — which is
 > exactly what the confirmed `dmech` result had (regime flip **+ food relocation** giving the reserve a
 > real advantage), and what the pure penalty-flip here lacks.
+
+*Re-run note 2026-12-31:* this section said the collapse happens "at every period and penalty tested". A
+re-run at period 800 (`FLIP=1 AMP=0 PERIOD=800 DIRP=1|2|3 alife-core seasons <seed> 20000`, 14 seeds: 42, 1, 7,
+123, 999, 2026, 100, 2024, 5, 2, 3, 4, 6, 8) left 31 of 42 populations alive. Of those, 27 ended with one group at
+95% or more, and 4 kept both groups (seed 100 at `DIRP` 1 and 3, seed 5 at 2, seed 6 at 1). Convergence is the
+usual outcome, not a universal one. Other periods were not re-run.
 
 Status: **honest partial-negative / boundary**, not a new confirmed word. The naive "diversify under
 cycles" prediction is **refuted for smooth periodic flips**; the artifact is the convergence result +
