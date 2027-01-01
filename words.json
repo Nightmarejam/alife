@@ -74,7 +74,7 @@
         "receipt": "`alife-core select <seed> 40000` with `TRAIT=shield|mark WAVES=on|off`, seeds 3001 to 3012.",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 44
+          "line": 45
         }
       }
     },
@@ -92,7 +92,7 @@
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 46
+        "line": 47
       },
       "claim": "in a steady world, the population settles at a level set by how much food there is, not by how many creatures it started with.",
       "check": {
@@ -102,7 +102,7 @@
         "receipt": "`alife-core capacity <seed> 40000` with `FOOD=normal|half START=50|12000 CROWD=off|on`, seeds 3001 to 3012.",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 56
+          "line": 57
         }
       }
     },
@@ -176,7 +176,7 @@
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 74
+        "line": 75
       },
       "claim": "a floor that preserves only MINORITY strategies keeps an adaptive adversary from ever specializing (adapt stays low) → the system stays both ALIVE and ADAPTIVE.",
       "check": {
@@ -186,7 +186,7 @@
         "receipt": "`alife-core b2 <seed> 20000` with `FLOOR=targeted`; adapt table in the B2 log.",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 82
+          "line": 83
         }
       }
     },
@@ -236,7 +236,7 @@
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 93
+        "line": 94
       },
       "claim": "strategic diversity must be present *at founding*; a floor can *preserve* a reserve but cannot reliably *create* one after an adaptive adversary has begun specializing.",
       "check": {
@@ -246,7 +246,7 @@
         "receipt": "`alife-core b2 <seed> 20000 FOUND=diverse|mono FLOOR=targeted|none`.",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 104
+          "line": 105
         }
       }
     },
@@ -264,7 +264,7 @@
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 109
+        "line": 110
       },
       "claim": "under a predictable periodic resource rhythm, a population's internal clock **locks to the environment's period and tracks it**; phase alignment is driven mainly by **nurture** (environmental calibration) with **nature** (heritable phase) adding on top.",
       "check": {
@@ -274,7 +274,7 @@
         "receipt": "`alife-core b3 <seed> 20000` with `P=40|60 HARVEST=100 BGDRAIN=2 CALIB=0|1 INHERIT=0|1` (the HARVEST and BGDRAIN values are from commit 3e4b657; they were missing here until 2026-12-31).",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 121
+          "line": 122
         }
       }
     },
@@ -292,7 +292,7 @@
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 129
+        "line": 130
       },
       "claim": "under an adaptive adversary, collapse is governed by the **ratio** of the adversary's specialization speed to the agents' adaptation speed — not by absolute resources.",
       "check": {
@@ -302,7 +302,7 @@
         "receipt": "`alife-core b2 <seed> 20000` with `RISE=/MUT=/FLOOR=targeted`; 3×5 ratio grid.",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 139
+          "line": 140
         }
       }
     },
@@ -320,7 +320,7 @@
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 146
+        "line": 147
       },
       "claim": "harm must be addressed (ignoring it collapses the community), and a **restorative** response (repair the victim + rehabilitate & keep the harm-doer) preserves the community's diversity that a **punitive** response (exclusion) erodes.",
       "check": {
@@ -330,7 +330,7 @@
         "receipt": "`alife-core pen <seed> 30000` with `RESP=none|punitive|restorative HARM=40 GAIN=20 DETECT=0.1` (the GAIN value is from commit d32ae96; it was missing here until 2026-12-31).",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 158
+          "line": 159
         }
       }
     },
@@ -348,7 +348,7 @@
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 164
+        "line": 165
       },
       "claim": "horizontal copying of the currently-successful strategy coordinates the community and can improve survival in a **narrow band**, but it **monotonically erodes standing diversity** and past a threshold causes **brittle collapse**. The effect is rate-dependent, not simply good or bad.",
       "check": {
@@ -358,7 +358,7 @@
         "receipt": "`alife-core b2 <seed> 30000` with `TRANSMIT=/FLOOR=targeted FOUND=diverse`.",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 179
+          "line": 180
         }
       }
     },
@@ -376,7 +376,7 @@
       "boundary": null,
       "entry": {
         "file": "CONSTELLA_TO_EXPERIMENTS.md",
-        "line": 185
+        "line": 186
       },
       "claim": "a persistent **spatial niche structure** (distinct zones favoring different strategies, each with **independent carrying capacity**) MAINTAINS the strategic diversity a **uniform** environment converges away.",
       "check": {
@@ -386,7 +386,7 @@
         "receipt": "`alife-core iface <seed> 15000` with `ZONES=split|uniform DENS=5000 PEN=10`.",
         "source": {
           "file": "CONSTELLA_TO_EXPERIMENTS.md",
-          "line": 198
+          "line": 199
         }
       }
     },

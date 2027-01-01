@@ -38,9 +38,10 @@ Words the sandbox can already produce, with their current tier:
   - **tier:** confirmed (Rust, 12-seed).
   - **holds when:** waves that agents can sense cross the whole world. A shield given to a random half of the
     population took over in 12/12 seeds, and its carriers died less often per wave contact in 12/12.
-  - **fails when (boundary):** there is nothing to block. Without waves the shield won 0/12 and stayed at half.
-    Luck can still carry a useless trait: a mark that does nothing won 7/12 under the same waves, and one of those
-    populations died out. Waves that come with no warning were off and are not covered.
+  - **fails when (boundary):** the trait doesn't help. A mark that does nothing won 7/12 under the same waves, about
+    what luck gives, and one of those populations died out. Not covered: waves that come with no warning (they were
+    off), and whether a shield spreads without waves. The no-wave worlds stood still (no births or deaths after the
+    split, because the crowding rule blocks births at that headcount), so their 0/12 could not have come out otherwise.
   - **receipt:** `alife-core select <seed> 40000` with `TRAIT=shield|mark WAVES=on|off`, seeds 3001 to 3012.
   Second entry, **unclear: 8 of 12 seeds met every mark, and a pass needed 10.**
   - **word:** `carrying-capacity`
