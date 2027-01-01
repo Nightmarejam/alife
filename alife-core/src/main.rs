@@ -56,6 +56,112 @@ fn main() {
         println!("population_hash: {:016x}", agent::population_hash(&s.agents));
         return;
     }
+    if let Some(pos) = args.iter().position(|a| a == "capacity") {
+        // carrying-capacity: does the headcount settle at a level set by FOOD, not by START?
+        // CROWD=off removes the built-in crowding rule (reproduction cost rising past 150 agents).
+        let seed: u32 = args.get(pos + 1).and_then(|s| s.parse().ok()).unwrap_or(42);
+        let ticks: u64 = args.get(pos + 2).and_then(|s| s.parse().ok()).unwrap_or(40000);
+        let env = |k: &str, d: &str| std::env::var(k).unwrap_or_else(|_| d.into());
+        let (food, crowd) = (env("FOOD", "normal"), env("CROWD", "off"));
+        let start: usize = env("START", "50").parse().expect("START must be a number");
+        assert!(food == "normal" || food == "half", "FOOD=normal|half");
+        assert!(crowd == "on" || crowd == "off", "CROWD=on|off");
+        assert!(start >= 50 && start % 50 == 0, "START must be a multiple of 50");
+        let mut s = Simulation::new(seed);
+        if crowd == "off" { s.density_onset = i32::MAX / 2; }
+        if food == "half" { s.world.energy_sources.truncate(10); s.world.ground_slow = 2; }
+        s.initialize_population(50, true);
+        // bigger starts copy the same 50 genomes, so only the NUMBER differs
+        let kit: Vec<[u8; 8]> = s.agents.iter().map(|a| a.genome).collect();
+        let mut place = PyRandom::seed(seed ^ 0xCA9A);
+        while s.agents.len() < start {
+            let (x, y) = (place.randbelow(480) as i32, place.randbelow(360) as i32);
+            if s.world.occupied(x, y) { continue; }
+            s.next_id += 1;
+            s.world.grid[y as usize][x as usize].occupant = Some(s.next_id);
+            let g = kit[s.agents.len() % 50];
+            s.agents.push(agent::Agent::new(s.next_id, x, y, g));
+        }
+        let q = ticks / 4;
+        let (mut sums, mut low, mut high) = ([0u64; 4], start, start);
+        for t in 0..ticks {
+            s.tick();
+            let p = s.agents.len();
+            sums[((t / q.max(1)) as usize).min(3)] += p as u64;
+            low = low.min(p); high = high.max(p);
+            if p == 0 { break; }
+        }
+        let m: Vec<f64> = sums.iter().map(|&x| x as f64 / q.max(1) as f64).collect();
+        println!("capacity seed={} ticks={} food={} start={} crowd={} final={} low={} high={} mean_q1={:.1} mean_q2={:.1} mean_q3={:.1} mean_q4={:.1}",
+            seed, ticks, food, start, crowd, s.agents.len(), low, high, m[0], m[1], m[2], m[3]);
+        return;
+    }
+    if let Some(pos) = args.iter().position(|a| a == "select") {
+        // selection: does a trait that HELPS spread, where a trait that does nothing only drifts?
+        // Grow one identical population, give a random half the trait, then compare twin worlds.
+        let seed: u32 = args.get(pos + 1).and_then(|s| s.parse().ok()).unwrap_or(42);
+        let ticks: u64 = args.get(pos + 2).and_then(|s| s.parse().ok()).unwrap_or(40000);
+        let env = |k: &str, d: &str| std::env::var(k).unwrap_or_else(|_| d.into());
+        let (tr, wv) = (env("TRAIT", "shield"), env("WAVES", "on"));
+        assert!(tr == "shield" || tr == "mark", "TRAIT=shield|mark");
+        assert!(wv == "on" || wv == "off", "WAVES=on|off");
+        let nowarn = env("NOWARN", "off") == "on";
+        const GROW: u64 = 5000;
+        const WAVE_EVERY: u64 = 1300; // longer than any crossing, so every wave sweeps the whole world
+        // the trait's gene slot, its value, and the value the other half keeps
+        let (slot, yes, no) = if tr == "shield" { (6usize, 0x03u8, 0x00u8) } else { (4, 0x07, 0x00) };
+        let mut s = Simulation::new(seed);
+        s.world.initialize_light_gradient();
+        s.initialize_population(100, true);
+        let base: [u8; 8] = [0x05, 0x01, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00];
+        for a in s.agents.iter_mut() { a.genome = base; }
+        for _ in 0..GROW {
+            s.apply_thermal_drain_all(); s.cleanup_dead(); s.tick();
+            if s.agents.is_empty() { println!("select seed={} DIED BEFORE THE SPLIT", seed); return; }
+        }
+        let n0 = s.agents.len();
+        let mut idx: Vec<usize> = (0..n0).collect();
+        PyRandom::seed(seed ^ 0x5E1E).shuffle(&mut idx);
+        // same starting crowd for everyone: reset mutations that arose while growing
+        for (k, &i) in idx.iter().enumerate() {
+            let mut g = base;
+            // TRAIT=mark: nobody is shielded, so waves kill as usual, and the mark does nothing
+            g[slot] = if k < n0 / 2 { yes } else { no };
+            s.agents[i].genome = g;
+        }
+        // deaths among carriers / others when a wave reaches them: does the trait really help?
+        let (mut hit, mut dead) = ([0u64; 2], [0u64; 2]);
+        let mut low = n0;
+        let mut extinct: Option<u64> = None;
+        for t in 0..ticks {
+            let now = s.world.tick;
+            if wv == "on" && t > 0 && t % WAVE_EVERY == 0 {
+                let mut w = s.world.spawn_wave(now, &mut s.rng);
+                // a no-warning wave kills carriers and others alike, so it can't select: off unless asked
+                if !nowarn { w.stealth = false; }
+                s.world.current_wave = Some(w);
+            }
+            if let Some(w) = s.world.current_wave {
+                let front = w.front_position(now);
+                let touched: Vec<(usize, usize)> = s.agents.iter().enumerate()
+                    .filter(|(_, a)| (a.x as f64 - front).abs() < 1.0 && (a.genome[slot] == yes || a.genome[slot] == no))
+                    .map(|(i, a)| (i, (a.genome[slot] == yes) as usize)).collect();
+                s.apply_wave_damage(&w);
+                for (i, c) in touched { hit[c] += 1; if !s.agents[i].alive { dead[c] += 1; } }
+                s.cleanup_dead();
+                if w.is_complete(now) { s.world.current_wave = None; }
+            }
+            s.apply_thermal_drain_all(); s.cleanup_dead(); s.tick();
+            low = low.min(s.agents.len());
+            if s.agents.is_empty() { extinct = Some(t); break; }
+        }
+        let c = s.agents.iter().filter(|a| a.genome[slot] == yes).count();
+        let o = s.agents.iter().filter(|a| a.genome[slot] == no).count();
+        println!("select seed={} ticks={} trait={} waves={} nowarn={} at_split={} final={} low={} carriers={} others={} shielded={} share={:.3} died_out={:?} hits_carriers={} killed_carriers={} hits_others={} killed_others={}",
+            seed, ticks, tr, wv, nowarn, n0, s.agents.len(), low, c, o, s.agents.iter().filter(|a| a.genome[6] == 0x03).count(), c as f64 / (c + o).max(1) as f64,
+            extinct, hit[1], dead[1], hit[0], dead[0]);
+        return;
+    }
     if let Some(pos) = args.iter().position(|a| a == "ucf") {
         let seed: u32 = args.get(pos + 1).and_then(|s| s.parse().ok()).unwrap_or(42);
         let ticks: usize = args.get(pos + 2).and_then(|s| s.parse().ok()).unwrap_or(10000);
@@ -940,6 +1046,8 @@ fn print_catalog() {
     println!("  b3       entrainment: does an endogenous clock phase-lock to the env?   -> governance_cadence (entrainment)");
     println!("  pen      Penumbra: restorative vs punitive response to harm             -> penumbra_accord (reintegration)");
     println!("  iface    interface -> diversity: do zoned niches maintain a reserve?    -> niche-maintains-diversity");
+    println!("  capacity does food, not the starting number, set the population level?  -> carrying-capacity (test)");
+    println!("  select   does a trait that helps spread, where a useless one drifts?    -> selection (test)");
     println!();
     println!("DETERMINISM PROBES  (prove the Rust port matches Python bit-for-bit)");
     println!("  pop, world, shuffle, gausstest, gradienttest, wavetest,");

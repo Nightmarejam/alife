@@ -59,6 +59,7 @@ pub struct World {
     pub current_wave: Option<WaveState>, // exp3: the active wave (None in base — sensing falls back)
     pub season_amp: f64,    // seasons: extra global drain/tick at deep winter (0 = no seasons)
     pub season_period: u64, // ticks per year
+    pub ground_slow: u64,   // capacity test: background cells refill only every Nth refill (1 = base)
 }
 
 impl World {
@@ -85,7 +86,7 @@ impl World {
             energy_sources.push((x, y));
         }
         World { width: GRID_WIDTH, height: GRID_HEIGHT, tick: 0, grid, energy_sources, regime: 0,
-                current_wave: None, season_amp: 0.0, season_period: 2000 }
+                current_wave: None, season_amp: 0.0, season_period: 2000, ground_slow: 1 }
     }
 
     pub fn in_bounds(&self, x: i32, y: i32) -> bool {
@@ -218,9 +219,11 @@ impl World {
         if self.tick % REGEN_INTERVAL != 0 {
             return;
         }
+        let slow_skip = (self.tick / REGEN_INTERVAL) % self.ground_slow.max(1) != 0;
         for y in 0..self.height {
             for x in 0..self.width {
-                let rate = self.regen_rate(x, y);
+                let mut rate = self.regen_rate(x, y);
+                if slow_skip && rate == ENERGY_REGEN_RATE { rate = 0; }
                 let c = &mut self.grid[y as usize][x as usize];
                 c.energy = (c.energy + rate).min(ENERGY_MAX);
             }
