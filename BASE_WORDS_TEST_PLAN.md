@@ -116,3 +116,29 @@ python3 scripts/base_words.py judge selection results/base-words/selection.txt
 
 Wave speeds use `cos`, `sin` and `ln`, so selection runs may differ slightly between platforms (see
 `VALIDATION.md`). Each test is run on one machine.
+
+---
+
+# Results (2026-12-31)
+
+Nothing above was changed after the first counted run, and the runs followed the plan. No seed needed replacing.
+
+| word | verdict | count |
+|---|---|---|
+| carrying-capacity | **unclear**, now candidate | 8 of 12 seeds met every mark (10 needed) |
+| selection | **pass**, stays confirmed | shield with waves 12 of 12; shield without waves 0; useless mark 7 |
+
+**carrying-capacity.** In all 12 seeds the normal and big-start worlds settled and ended within 13% of each other.
+Half food came to 47% to 55% of normal in 8 seeds. In the other 4 (3004, 3005, 3008 and 3010) the half-food
+population never passed 84 agents and ended at 0 to 2. Of those, only 3004 also missed the settling mark, because
+its population died out completely.
+
+**Extra check.** With the crowding rule on, half food kept at least 90% of the level in 5 of 12 seeds. That is short
+of 10, so the entry doesn't say that the rule alone sets the base world's level.
+
+**selection.** Shield carriers died less often per wave contact in all 12 seeds. One population in the mark world
+died out (3008), below the 3 that would have made the result unclear.
+
+**What this leaves open.** The half-food world was only started with 50 agents, so the test can't separate "half the
+food supports about half as many" from "a small start can fail on half the food". A follow-up with a larger
+half-food start would need its own marks and new seeds.
